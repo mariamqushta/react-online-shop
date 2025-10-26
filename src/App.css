@@ -1,0 +1,59 @@
+body, html, #root {
+  height: 100%;
+  position: relative;
+}
+.welcome{
+  background: url(../public/133997624986231429.jpg);
+  position: relative;
+  height:85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.welcometext{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}.login{
+  height:85vh;
+}
+
+/* Container for the continuous slider */
+.related-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Flex container moving left */
+.related-slider {
+  display: flex;
+  gap: 1rem;
+  animation: slideLeft 25s linear infinite;
+}
+
+/* Individual product cards */
+.related-card {
+  flex: 0 0 250px; /* card width */
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.related-card:hover {
+  transform: scale(1.05);
+}
+
+/* The continuous movement animation */
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
