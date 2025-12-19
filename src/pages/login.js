@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import api from "../api/api";
 import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 
@@ -7,23 +8,32 @@ function Login() {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+const handleLogin = async (e) => {
+  e.preventDefault();
 
-    const storedUser = JSON.parse(localStorage.getItem("user"));
+  try {
+    const response = await api.post("/auth/login", {
+      email: email,
+      password: password,
+    });
+     localStorage.setItem("token", response.data.token);
+    // Save user info + token in localStorage
+    localStorage.setItem("user", JSON.stringify(response.data));
 
-    if (!storedUser) {
-      alert("No registered user found. Please register first!");
-      return;
+    alert(`Welcome back, ${response.data.name}!`);
+    if(response.data.role === "admin"){
+      navigate("/admin")
+    }else{
+    navigate("/"); // redirect to home
     }
+  } catch (error) {
+    console.error(error);
+    alert(
+      error.response?.data?.message || "Invalid email or password!"
+    );
+  }
+};
 
-    if (email === storedUser.email && password === storedUser.password) {
-      alert(`Welcome back, ${storedUser.name}!`);
-      navigate("/");
-    } else {
-      alert("Invalid email or password!");
-    }
-  };
 
   return (
     <div className="login container pt-5 mt-5">

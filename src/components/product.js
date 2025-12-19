@@ -2,10 +2,10 @@ import {React}from "react";
 import "../App.css";
 import { Link  } from 'react-router-dom';
 
-function Product({ id, img, name, description, cost, onAddToCart }) {
+function Product({ id: _id, img, name, description, cost, onAddToCart }) {
 
  
-const item = { id, img, name, description, cost };
+const item = { id: _id, img, name, description, cost };
   
 
   return (
@@ -19,7 +19,7 @@ const item = { id, img, name, description, cost };
         <hr />
         <div className="mx-auto" >
           <button type="button" className="btn btn-dark mx-1">
-           <Link to={`/choosenproduct/${id}`} className="text-light text-decoration-none" >Buy Now</Link> 
+           <Link to={`/choosenproduct/${_id}`} className="text-light text-decoration-none" >Buy Now</Link> 
           </button>
           <button type="button" className="btn btn-dark mx-1" onClick={() => onAddToCart(item)}>
             Add to Cart

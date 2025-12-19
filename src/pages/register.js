@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import api from "../api/api";
 import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 
@@ -6,22 +7,35 @@ function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setrole] = useState("");
   const navigate = useNavigate();
 
-  const handleRegister = (e) => {
+  const handleRegister =async (e) => {
     e.preventDefault();
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !role) {
       alert("Please fill in all fields!");
       return;
     }
 
     // Save user data in localStorage
-    const user = { name, email, password };
-    localStorage.setItem("user", JSON.stringify(user));
+    // const user = { name, email, password };
+    // localStorage.setItem("user", JSON.stringify(user));
 
+
+     try {
+      const res = await api.post("/auth/register", {
+        name,
+        email,
+        password,
+        role
+      });
     alert("Registration successful!");
     navigate("/login");
+        } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.message || "Registration failed");
+    }
   };
 
   return (
@@ -55,6 +69,17 @@ function Register() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+
+          <h4 className="my-4">role</h4>
+          <select
+            className="p-2 w-100"
+            value={role}
+            onChange={(e) => setrole(e.target.value)}
+          >
+            <option value="">Select role</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
 
           <p className="my-4">
             Already have an account? <Link to="/login">Login</Link>

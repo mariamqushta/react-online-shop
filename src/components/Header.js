@@ -35,9 +35,9 @@ function Header({ cartCount }) {
 
         <div>
         <div className="navbar-nav  ">
-          <Link className="nav-link" to="/login"><button type="button" class="btn btn-outline-dark"> <FiLogIn /> login</button></Link>
-          <Link className="nav-link" to="/register"><button type="button" class="btn btn-outline-dark"> <IoPersonAddSharp /> Register</button></Link>
-          <Link className="nav-link" to="/cart"><button type="button" class="btn btn-outline-dark"> <FaCartShopping /> card (<span id="card">{cartCount}</span>)</button></Link>
+          <Link className="nav-link" to="/login"><button type="button" className="btn btn-outline-dark"> <FiLogIn /> login</button></Link>
+          <Link className="nav-link" to="/register"><button type="button" className="btn btn-outline-dark"> <IoPersonAddSharp /> Register</button></Link>
+          <Link className="nav-link" to="/cart"><button type="button" className="btn btn-outline-dark"> <FaCartShopping /> card (<span id="card">{cartCount}</span>)</button></Link>
         </div>
         </div>
 

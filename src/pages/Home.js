@@ -1,14 +1,32 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import Welcome from "../components/welcome";
 import "../App.css";
 import Product from "../components/product";
 import { element } from "../models/elementdata";
 
+import api from "../api/api";
+
+
 function Home({ onAddToCart }) {
 
   const [type, setType] = useState("All");
-  const filteredElements =
-    type === "All" ? element : element.filter((item) => item.type === type);
+  // const filteredElements =
+  //   type === "All" ? element : element.filter((item) => item.type === type);
+  const [products, setProducts] = useState([]);
+
+useEffect(() => {
+  const fetchProducts = async () => {
+    const res = await api.get("/products");
+    setProducts(res.data);
+  };
+  fetchProducts();
+}, []);
+
+const filteredElements =
+  type === "All"
+    ? products
+    : products.filter((item) => item.type === type);
+
   return ( 
    <div className="home">
    <Welcome/>
@@ -66,7 +84,7 @@ function Home({ onAddToCart }) {
             {
             
               filteredElements.map((item, index) => (
-              <Product key={index} id={item.id} img={item.img} name={item.name} description={item.description} cost={item.cost} onAddToCart={onAddToCart}/>
+              <Product key={item._id} id={item._id} img={item.img} name={item.name} description={item.description} cost={item.cost} onAddToCart={onAddToCart}/>
             ))
             
             }
