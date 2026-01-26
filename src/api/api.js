@@ -1,10 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://node-js-online-shop.vercel.app/", // replace with your real URL
+  baseURL: "https://node-js-online-shop-api.vercel.app"
 });
 
-// Automatically attach token on every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
